@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-text">
+        <span class="brand-name"><%= typeof siteTitle !== "undefined" ? siteTitle : "My Blog" %></span>
+        <span class="brand-tagline">Write. Share. Learn.</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'is-active' : '' %>" href="/">Home</a>
+      <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'posts' ? 'is-active' : '' %>" href="/posts">Posts</a>
+      <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'is-active' : '' %>" href="/about">About</a>
+      <a class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'contact' ? 'is-active' : '' %>" href="/contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <form class="search" action="/search" method="GET" role="search" aria-label="Search posts">
+        <label class="sr-only" for="q">Search</label>
+        <input id="q" name="q" class="search-input" type="search" placeholder="Search..." value="<%= typeof q !== 'undefined' ? q : '' %>" />
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+
+      <a class="btn btn-primary" href="/compose">New Post</a>
+    </div>
+  </div>
+</header>

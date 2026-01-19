@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>Document</title>
+</head>
+<body>
+    <%- include("partials/header.ejs"); %>
+
+    <main class="container" style="padding: 28px 0 40px;">
+        <h1 style="margin: 0 0 10px;">Welcome</h1>
+        <p style="margin-bottom: 200px; color: rgba(255,255,255,.75);">
+            This is the place where you could share your experience and lern from others.
+        </p>
+        
+        <a class="btn btn-primary" href="/compose">Create Blog</a>
+    </main>
+
+    <%- include("partials/footer.ejs"); %>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>Post</title>
+</head>
+<body>
+    
+    <%- include("partials/header")%>
+    <main class="container" style="padding: 28px 0 40px;">
+        <article class="single-post">
+            <p class="post-back" >-> Your Posts</a>
+            
+            <%  if(Title.length == 0){ %>
+                    <h1 class="single-post-title"> first Create the post !!!</h1>
+                   
+            <%  }else { %>
+            <% for(var i = 0 ; i<Title.length;i++){ %>
+            <header class="single-post-header" style="margin-bottom: 10px;">
+                <h1 class="single-post-title"><%= Title[i]%></h1>
+                <div class="single-post-meta">
+                    <span class="post-chip">Anonymous</span>
+                    <span class="meta-dot">&middot;</span>
+                    <time>Today</time>
+                </div>
+               <p><%= Content[i]%></p>
+            </header>
+         <%}%>
+         <%}%>
+
+           
+            <footer class="post-footer">
+                <a class="btn btn-primary" href="/compose">Write another</a>
+            </footer>
+        </article>
+    </main>
+    <%- include("partials/footer")%>
+</body>
+</html>

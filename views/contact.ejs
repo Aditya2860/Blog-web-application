@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>Contact</title>
+</head>
+<body>
+    <%- include("partials/header.ejs"); %>
+
+    <main class="container" style="padding: 28px 0 40px;">
+        <div class="contact-page">
+            <header class="contact-header">
+                <h1>Get in Touch</h1>
+                <p class="contact-subtitle">
+                    Have questions or feedback? We'd love to hear from you!
+                </p>
+            </header>
+
+            <div class="contact-content">
+                <section class="contact-info-section">
+                    <h2>Contact Information</h2>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-item-content">
+                                <h3>Email</h3>
+                                <p>contact@myblog.com</p>
+                                <p>support@myblog.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-item-content">
+                                <h3>Phone</h3>
+                                <p>+1 (555) 123-4567</p>
+                                <p>Mon - Fri, 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-item-content">
+                                <h3>Address</h3>
+                                <p>123 Blog Street</p>
+                                <p>City, State 12345</p>
+                                <p>Country</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">🌐</div>
+                            <div class="contact-item-content">
+                                <h3>Social Media</h3>
+                                <p>
+                                    <a href="#" class="social-link">Twitter</a> | 
+                                    <a href="#" class="social-link">LinkedIn</a> | 
+                                    <a href="#" class="social-link">GitHub</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="contact-form-section">
+                    <h2>Send us a Message</h2>
+                    <form action="/contact" method="POST" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required 
+                                placeholder="Enter your name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required 
+                                placeholder="your.email@example.com" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required 
+                                placeholder="What's this about?" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" required 
+                                placeholder="Write your message here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <%- include("partials/footer.ejs"); %>
+</body>
+</html>

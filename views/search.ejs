@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>Search Results</title>
+</head>
+<body>
+    <%- include("partials/header.ejs", { q: query }); %>
+    
+    <main class="container" style="padding: 28px 0 40px;">
+        <div class="search-results-page">
+            <header class="search-results-header">
+                <h1>Search Results</h1>
+                <% if (query) { %>
+                    <p class="search-query">Results for: "<strong><%= query %></strong>"</p>
+                <% } else { %>
+                    <p class="search-query">Please enter a search term</p>
+                <% } %>
+            </header>
+
+            <% if (!query || query.trim() === '') { %>
+                <div class="search-empty">
+                    <p>Enter a search term in the search box above to find posts.</p>
+                </div>
+            <% } else if (results.length === 0) { %>
+                <div class="search-empty">
+                    <p>No posts found matching "<strong><%= query %></strong>"</p>
+                    <p>Try different keywords or check your spelling.</p>
+                </div>
+            <% } else { %>
+                <div class="search-results-count">
+                    Found <strong><%= results.length %></strong> <%= results.length === 1 ? 'post' : 'posts' %>
+                </div>
+                
+                <div class="search-results-list">
+                    <% for(let i = 0; i < results.length; i++) { %>
+                        <article class="search-result-item">
+                            <header class="search-result-header">
+                                <h2 class="search-result-title"><%= results[i].title %></h2>
+                                <div class="search-result-meta">
+                                    <span class="post-chip">Anonymous</span>
+                                    <span class="meta-dot">&middot;</span>
+                                    <time>Today</time>
+                                </div>
+                            </header>
+                            <div class="search-result-content">
+                                <p><%= results[i].content %></p>
+                            </div>
+                        </article>
+                    <% } %>
+                </div>
+            <% } %>
+
+            <div class="search-actions">
+                <a class="btn" href="/posts">View All Posts</a>
+                <a class="btn btn-primary" href="/compose">Create New Post</a>
+            </div>
+        </div>
+    </main>
+
+    <%- include("partials/footer.ejs"); %>
+</body>
+</html>

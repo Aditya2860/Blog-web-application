@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <title>Create Post</title>
+</head>
+<body>
+    <%- include("partials/header.ejs"); %>
+
+    <main class="container" style="padding: 28px 0 40px;">
+        <h1 style="margin: 0 0 12px;">Create a new blog post</h1>
+        <p style="margin: 0 0 18px; color: rgba(255,255,255,.75);">
+            Write your title and content, then publish.
+        </p>
+
+        <form action="/compose" method="POST" style="max-width: 760px;">
+            <div style="display: grid; gap: 8px; margin-bottom: 14px;">
+                <label for="title" style="font-weight: 700; color: rgba(255,255,255,.9);">Title</label>
+                <input id="title" name="title" type="text" required
+                    placeholder="Enter your post title"
+                    style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: rgba(255,255,255,.92); outline: none;" />
+            </div>
+
+            <div style="display: grid; gap: 8px; margin-bottom: 18px;">
+                <label for="content" style="font-weight: 700; color: rgba(255,255,255,.9);">Content</label>
+                <textarea id="content" name="content" rows="10" required
+                    placeholder="Write your post..."
+                    style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: rgba(255,255,255,.92); outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit">Publish</button>
+        </form>
+    </main>
+
+    <%- include("partials/footer.ejs"); %>
+</body>
+</html>
